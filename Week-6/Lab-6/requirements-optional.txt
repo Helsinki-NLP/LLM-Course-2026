@@ -1,0 +1,2 @@
+# Python 3.11 or newer. Install this only if you run the optional Langfuse section.
+langfuse

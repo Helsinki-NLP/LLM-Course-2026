@@ -1,0 +1,2 @@
+# The lab scripts use the Python standard library only.
+# Optional trace viewer: requirements-optional.txt

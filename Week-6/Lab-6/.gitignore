@@ -1,0 +1,6 @@
+.env
+memory.json
+traces/
+__pycache__/
+*.py[cod]
+.venv/

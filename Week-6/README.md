@@ -21,4 +21,9 @@ Build an agent around a language model:
 
 The Week 5 retriever may be used as the tool, but this is optional. Keep code,
 traces, evaluation results and failure analysis for the agents section of the
-final report. Detailed materials will be added before this week.
+final report.
+
+Step-by-step instructions for running the scripts, configuring optional
+Langfuse tracing, and the three implementation tasks are in
+[Lab-6/README.md](Lab-6/README.md). Lecture slides are in `PDF/` (PDF and
+PowerPoint).
