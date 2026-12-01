@@ -1,8 +1,8 @@
 # Lab 6: agent modes, one script at a time
 
-Six short programs, in order. Each one is a different way to put a language
-model to work. Scripts 01–03 are for reading and running. Scripts 04–06 are
-the reference for the three tasks you implement yourself.
+Three short programs to read and run, then `my_agent.py`, which is where you
+add the three tasks. Finished versions of those tasks are in `solutions/`.
+Leave that folder until you have tried the task.
 
 The loop in each script is the whole agent. Shared code in `lab6lib` is the
 model client, the search functions, and the trace log. There is no agent
@@ -28,19 +28,16 @@ choose the tool.
 model chooses a tool call or an answer. The run stops when the reply has no
 tool call, or after 3 steps. A miss is the sentence `No arXiv paper matched.`
 
-Open `04_two_tools.py`, `05_failures.py`, and `06_memory.py` after you have
-tried the matching task. They are the reference, not the starting point.
+`my_agent.py` starts as that same one-tool loop. The comments marked TODO are
+the parts you write. Section 7 says when to open each file in `solutions/`.
 
 ## 2. What you need to implement
 
-Copy the one-tool agent and do the three tasks in that copy:
-
-```bash
-cp 03_agent.py my_agent.py
-```
+Work in `my_agent.py`. The TODOs are already marked in that file.
 
 1. Add `search_web`, and tell the model to use it only after arXiv found nothing.
-2. Add the failure handling from `05_failures.py`.
+2. Add failure handling: bad arguments, a repeated call, a step limit, and
+   tool text that cannot change the task.
 3. Add memory, so a second run of `summarize this in 5 words` uses the stored abstract.
 
 Keep `my_agent.py` and the JSONL traces for the agents section of the final
@@ -226,8 +223,8 @@ bash start_langfuse.sh stop
 
 ## 7. Implement the tasks
 
-Work in `my_agent.py`. After each task, run the check, then open the reference
-script and compare.
+Work in `my_agent.py`. The TODOs name the task they belong to. After each
+task, run the check, then open the matching file in `solutions/` and compare.
 
 ### Add a tool
 
@@ -237,7 +234,7 @@ description should say to call it only after `search_arxiv` has returned
 `No arXiv paper matched.` Say the same thing in the system text.
 
 After `search_web` has run, make one more model call with no tools and exit.
-That is the stop in `04_two_tools.py`.
+That stop is in `solutions/04_two_tools.py`.
 
 Check:
 
@@ -246,7 +243,7 @@ python3 my_agent.py "Not A Real Paper q7w8e9r0"
 ```
 
 The transcript shows an arXiv miss, then `search_web`, then an answer, and
-`stop: web_then_exit`. Compare your file with `04_two_tools.py`.
+`stop: web_then_exit`. Compare your file with `solutions/04_two_tools.py`.
 
 ### Failure handling
 
@@ -267,7 +264,7 @@ In the same file, before the tool function runs:
 Check that a bad `max_results` is an observation. A word, or a number outside
 1–5, is invalid. A numeric string such as `"3"` is accepted, because small
 local models often send numbers that way. Compare with `validate` in
-`05_failures.py`.
+`solutions/05_failures.py`.
 
 Then run:
 
@@ -287,7 +284,7 @@ Write down which of these the traces made visible:
 - tool text that tried to change the task
 - an answer with no tool observation behind it
 
-Compare your file with `05_failures.py`.
+Compare your file with `solutions/05_failures.py`.
 
 ### Memory
 
@@ -319,7 +316,7 @@ python3 my_agent.py "summarize this in 5 words"
 The answer is `There is no paper yet.` and the stop reason is `no_memory`.
 
 A second successful lookup overwrites the file, so the follow-up refers to
-the latest paper. Compare your file with `06_memory.py`.
+the latest paper. Compare your file with `solutions/06_memory.py`.
 
 ## 8. What to keep
 

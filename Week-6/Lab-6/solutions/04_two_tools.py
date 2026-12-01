@@ -3,12 +3,15 @@
 After search_web has run, the next model call is made with the catalog
 removed, and the process exits.
 
-    python3 04_two_tools.py "Attention Is All You Need"
+    python3 solutions/04_two_tools.py "Attention Is All You Need"
 """
 
 from __future__ import annotations
 
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lab6lib.client import ToolCall, chat
 from lab6lib.tools import SEARCH_ARXIV_TOOL, SEARCH_WEB_TOOL, run_tool, tool_message
