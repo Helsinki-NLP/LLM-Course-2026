@@ -6,6 +6,8 @@ The final week connects the full model life cycle: architecture, pretraining,
 post-training, inference, evaluation, retrieval and agents. The sessions also
 leave room for special topics, questions and project support.
 
+The recap slides are in [`PDF/`](PDF/2026-12-08-course-recap.pdf).
+
 ## Project work
 
 There is no new technical lab assignment. Use the week to:
